@@ -1,28 +1,33 @@
 [package]
 name = "cosmic-ext-applet-package-updater"
 version = "1.0.0"
-edition = "2021"
-license = "GPL-3.0"
-rust-version = "1.80"
-description = "COSMIC Package Updater Applet for Arch Linux"
-authors = ["COSMIC Community"]
+edition = "2024"
+license = "GPL-3.0-only"
+rust-version = "1.85"
+description = "Package update notifier applet for the COSMIC desktop"
+repository = "https://github.com/Ebbo/cosmic-applet-package-updater"
 
 [dependencies]
-tokio = { version = "1.45.1", features = ["full"] }
-serde = { version = "1.0.219", features = ["derive"] }
+tokio = { version = "1.52.3", features = ["full"] }
+serde = { version = "1.0.228", features = ["derive"] }
 anyhow = "1.0.98"
-futures = "0.3.31"
+futures = "0.3.32"
 chrono = "0.4.41"
 regex = "1.11.1"
 toml = "0.8"
 rand = "0.8"
-zbus = "5.1.1"
+zbus = "5.15.0"
 async-stream = "0.3"
 notify = "8.0.0"
-cosmic-config = { git = "https://github.com/pop-os/libcosmic.git", rev = "52b802a" }
+cosmic-config = { git = "https://github.com/pop-os/libcosmic.git" }
 
 [dependencies.libcosmic]
 git = "https://github.com/pop-os/libcosmic.git"
-rev = "52b802a"
 default-features = false
 features = ["applet", "tokio", "wayland", "autosize"]
+
+[dependencies.iced_core]
+git = "https://github.com/pop-os/libcosmic.git"
+
+[dependencies.iced_wgpu]
+git = "https://github.com/pop-os/libcosmic.git"
